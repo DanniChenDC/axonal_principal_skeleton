@@ -1,0 +1,53 @@
+{
+  "mode": "extraction",
+  "config_path": "G:\\dsh\\code_package\\configs\\metrics.yaml",
+  "config": {
+    "skeleton_type": 6,
+    "axon_type": 2,
+    "default_method": "OUR2_method",
+    "std_ddof": 1,
+    "all_regions_label": "All regions",
+    "regions": [
+      "Isocortex",
+      "OLF",
+      "HPF",
+      "CTXsp",
+      "CNU",
+      "HY",
+      "HB",
+      "TH"
+    ],
+    "method_labels": {
+      "OUR2_method": "Our method",
+      "Gao2_method": "Gao's method",
+      "Liu_method": "Liu's method",
+      "Markram_method": "Petkantchin's method"
+    }
+  },
+  "counts": {
+    "pairs": 4,
+    "ok": 4,
+    "failed": 0,
+    "excluded_no_region": 0,
+    "excluded_undefined_validity": 0,
+    "used_in_regional_table": 4
+  },
+  "methods": [
+    {
+      "key": "OUR2_method",
+      "label": "Our method"
+    }
+  ],
+  "workers": 4,
+  "outputs": {
+    "per_axon": "G:\\dsh\\code_package\\results\\demo\\tables\\ps_validity_per_axon.csv",
+    "by_region": "G:\\dsh\\code_package\\results\\demo\\tables\\ps_validity_by_region.csv",
+    "table2": "G:\\dsh\\code_package\\results\\demo\\tables\\table2_ps_validity.csv",
+    "summary": "G:\\dsh\\code_package\\results\\demo\\tables\\ps_validity_summary.json",
+    "pairs_manifest": null
+  },
+  "table2_columns": [
+    "Region",
+    "Our method"
+  ]
+}

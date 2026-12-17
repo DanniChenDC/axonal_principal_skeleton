@@ -1,0 +1,26 @@
+{
+  "mode": "manifest",
+  "config_path": "G:\\dsh\\code_package\\configs\\extraction.yaml",
+  "config": {
+    "tau_factor": 0.8,
+    "relative_length": 0.5,
+    "subtree_fraction": 0.1,
+    "primary_fallback_fraction": 0.5,
+    "terminal_density_guard": true,
+    "include_terminal_subtrees": false,
+    "skeleton_type": 6,
+    "coordinate_precision": 6
+  },
+  "counts": {
+    "discovered": 4,
+    "total": 4,
+    "extracted": 4,
+    "skipped": 0,
+    "failed": 0
+  },
+  "inspected": 1,
+  "preview_enabled": true,
+  "axon_type": 2,
+  "summary_csv": "G:\\dsh\\code_package\\results\\demo\\skeletons\\extraction_summary.csv",
+  "summary_json": "G:\\dsh\\code_package\\results\\demo\\skeletons\\extraction_summary.json"
+}

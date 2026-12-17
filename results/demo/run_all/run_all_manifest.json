@@ -1,0 +1,386 @@
+{
+  "tool": "scripts/run_all.py",
+  "started_at": "2026-12-17T03:00:31+00:00",
+  "finished_at": "2026-12-17T03:13:59+00:00",
+  "duration_s": 808.224,
+  "dry_run": false,
+  "mode": "demo",
+  "demo_kind": "examples",
+  "repository": "G:\\dsh\\code_package",
+  "python": "C:\\Users\\87598\\.conda\\envs\\pcskt_vis\\python.exe",
+  "python_version": "3.10.20",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "data_dir": "G:\\dsh\\code_package\\results\\demo\\data",
+  "results_root": "G:\\dsh\\code_package\\results\\demo",
+  "steps_selected": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+  ],
+  "arguments": {
+    "demo": true,
+    "data_dir": "G:\\dsh\\code_package\\data",
+    "steps": null,
+    "retrieval_mode": "auto",
+    "limit": null,
+    "workers": null,
+    "inspect": null,
+    "baseline_config_dir": null,
+    "datasets": "",
+    "region": "",
+    "skip_atlas": false,
+    "skip_baselines": false,
+    "overwrite": false,
+    "dry_run": false,
+    "quiet": true
+  },
+  "steps": [
+    {
+      "step": "01",
+      "title": "Prepare and validate SWC data",
+      "status": "ok",
+      "reason": "",
+      "note": "example data and CCFv3 atlas",
+      "duration_s": 12.903,
+      "invocations": [
+        {
+          "label": "01_prepare_data",
+          "command": [
+            "C:\\Users\\87598\\.conda\\envs\\pcskt_vis\\python.exe",
+            "G:\\dsh\\code_package\\scripts\\01_prepare_data.py",
+            "--data-dir",
+            "G:\\dsh\\code_package\\results\\demo\\data",
+            "--output",
+            "G:\\dsh\\code_package\\results\\demo\\data\\processed",
+            "--annotation",
+            "G:\\dsh\\code_package\\data\\atlas\\ccf\\annotation_10.nrrd",
+            "--structures",
+            "G:\\dsh\\code_package\\data\\atlas\\ccf\\structures.csv",
+            "--region-map",
+            "G:\\dsh\\code_package\\results\\demo\\data\\region_map.csv"
+          ],
+          "log": "G:\\dsh\\code_package\\results\\demo\\run_all\\logs\\01_prepare_data.log",
+          "status": "ok",
+          "returncode": 0,
+          "duration_s": 12.903
+        }
+      ]
+    },
+    {
+      "step": "02",
+      "title": "Extract principal skeletons",
+      "status": "ok",
+      "reason": "",
+      "note": "",
+      "duration_s": 6.716,
+      "invocations": [
+        {
+          "label": "02_extract_skeletons",
+          "command": [
+            "C:\\Users\\87598\\.conda\\envs\\pcskt_vis\\python.exe",
+            "G:\\dsh\\code_package\\scripts\\02_extract_skeletons.py",
+            "--manifest",
+            "G:\\dsh\\code_package\\results\\demo\\data\\processed\\swc_manifest.csv",
+            "--data-dir",
+            "G:\\dsh\\code_package\\results\\demo\\data",
+            "--output",
+            "G:\\dsh\\code_package\\results\\demo\\skeletons",
+            "--config",
+            "G:\\dsh\\code_package\\configs\\extraction.yaml",
+            "--inspect",
+            "1",
+            "--overwrite"
+          ],
+          "log": "G:\\dsh\\code_package\\results\\demo\\run_all\\logs\\02_extract_skeletons.log",
+          "status": "ok",
+          "returncode": 0,
+          "duration_s": 6.715
+        }
+      ]
+    },
+    {
+      "step": "03",
+      "title": "Run comparison baselines",
+      "status": "ok",
+      "reason": "",
+      "note": "",
+      "duration_s": 735.976,
+      "invocations": [
+        {
+          "label": "03_run_baselines",
+          "command": [
+            "C:\\Users\\87598\\.conda\\envs\\pcskt_vis\\python.exe",
+            "G:\\dsh\\code_package\\scripts\\03_run_baselines.py",
+            "--manifest",
+            "G:\\dsh\\code_package\\results\\demo\\data\\processed\\swc_manifest.csv",
+            "--data-dir",
+            "G:\\dsh\\code_package\\results\\demo\\data",
+            "--config-dir",
+            "G:\\dsh\\code_package\\configs\\baselines",
+            "--output",
+            "G:\\dsh\\code_package\\results\\demo\\baselines",
+            "--workers",
+            "4",
+            "--methods",
+            "gao,liu,petkantchin",
+            "--overwrite"
+          ],
+          "log": "G:\\dsh\\code_package\\results\\demo\\run_all\\logs\\03_run_baselines.log",
+          "status": "ok",
+          "returncode": 0,
+          "duration_s": 735.976
+        }
+      ]
+    },
+    {
+      "step": "04",
+      "title": "Evaluate PSValidity (Table 2)",
+      "status": "ok",
+      "reason": "",
+      "note": "",
+      "duration_s": 12.36,
+      "invocations": [
+        {
+          "label": "04_evaluate_validity",
+          "command": [
+            "C:\\Users\\87598\\.conda\\envs\\pcskt_vis\\python.exe",
+            "G:\\dsh\\code_package\\scripts\\04_evaluate_validity.py",
+            "--prepared-manifest",
+            "G:\\dsh\\code_package\\results\\demo\\data\\processed\\swc_manifest.csv",
+            "--extraction-summary",
+            "G:\\dsh\\code_package\\results\\demo\\skeletons\\extraction_summary.csv",
+            "--config",
+            "G:\\dsh\\code_package\\configs\\metrics.yaml",
+            "--output",
+            "G:\\dsh\\code_package\\results\\demo\\tables",
+            "--workers",
+            "4"
+          ],
+          "log": "G:\\dsh\\code_package\\results\\demo\\run_all\\logs\\04_evaluate_validity.log",
+          "status": "ok",
+          "returncode": 0,
+          "duration_s": 4.477
+        },
+        {
+          "label": "04_evaluate_baselines",
+          "command": [
+            "C:\\Users\\87598\\.conda\\envs\\pcskt_vis\\python.exe",
+            "G:\\dsh\\code_package\\scripts\\04_evaluate_validity.py",
+            "--pairs",
+            "G:\\dsh\\code_package\\results\\demo\\baselines\\baseline_pairs.csv",
+            "--config",
+            "G:\\dsh\\code_package\\configs\\metrics.yaml",
+            "--output",
+            "G:\\dsh\\code_package\\results\\demo\\tables\\baselines",
+            "--workers",
+            "4"
+          ],
+          "log": "G:\\dsh\\code_package\\results\\demo\\run_all\\logs\\04_evaluate_baselines.log",
+          "status": "ok",
+          "returncode": 0,
+          "duration_s": 7.882
+        }
+      ]
+    },
+    {
+      "step": "05",
+      "title": "Evaluate retained properties (Table 3)",
+      "status": "ok",
+      "reason": "",
+      "note": "",
+      "duration_s": 3.828,
+      "invocations": [
+        {
+          "label": "05_retained_properties",
+          "command": [
+            "C:\\Users\\87598\\.conda\\envs\\pcskt_vis\\python.exe",
+            "G:\\dsh\\code_package\\scripts\\05_retained_properties.py",
+            "--prepared-manifest",
+            "G:\\dsh\\code_package\\results\\demo\\data\\processed\\swc_manifest.csv",
+            "--extraction-summary",
+            "G:\\dsh\\code_package\\results\\demo\\skeletons\\extraction_summary.csv",
+            "--config",
+            "G:\\dsh\\code_package\\configs\\metrics.yaml",
+            "--output",
+            "G:\\dsh\\code_package\\results\\demo\\tables",
+            "--workers",
+            "4"
+          ],
+          "log": "G:\\dsh\\code_package\\results\\demo\\run_all\\logs\\05_retained_properties.log",
+          "status": "ok",
+          "returncode": 0,
+          "duration_s": 3.828
+        }
+      ]
+    },
+    {
+      "step": "06",
+      "title": "Render axon/skeleton comparison figure",
+      "status": "ok",
+      "reason": "",
+      "note": "",
+      "duration_s": 16.508,
+      "invocations": [
+        {
+          "label": "06_figure_compare",
+          "command": [
+            "C:\\Users\\87598\\.conda\\envs\\pcskt_vis\\python.exe",
+            "G:\\dsh\\code_package\\scripts\\06_figure_compare.py",
+            "--input",
+            "G:\\dsh\\code_package\\results\\demo\\skeletons",
+            "--summary",
+            "G:\\dsh\\code_package\\results\\demo\\skeletons\\extraction_summary.csv",
+            "--config",
+            "G:\\dsh\\code_package\\configs\\visualization.yaml",
+            "--output",
+            "G:\\dsh\\code_package\\results\\demo\\figures\\compare",
+            "--data-dir",
+            "G:\\dsh\\code_package\\results\\demo\\data"
+          ],
+          "log": "G:\\dsh\\code_package\\results\\demo\\run_all\\logs\\06_figure_compare.log",
+          "status": "ok",
+          "returncode": 0,
+          "duration_s": 16.508
+        }
+      ]
+    },
+    {
+      "step": "07",
+      "title": "Render three-view projections",
+      "status": "ok",
+      "reason": "",
+      "note": "",
+      "duration_s": 14.467,
+      "invocations": [
+        {
+          "label": "07_figure_threeview",
+          "command": [
+            "C:\\Users\\87598\\.conda\\envs\\pcskt_vis\\python.exe",
+            "G:\\dsh\\code_package\\scripts\\07_figure_threeview.py",
+            "--input",
+            "G:\\dsh\\code_package\\results\\demo\\skeletons",
+            "--summary",
+            "G:\\dsh\\code_package\\results\\demo\\skeletons\\extraction_summary.csv",
+            "--config",
+            "G:\\dsh\\code_package\\configs\\visualization.yaml",
+            "--output",
+            "G:\\dsh\\code_package\\results\\demo\\figures\\three_view",
+            "--data-dir",
+            "G:\\dsh\\code_package\\results\\demo\\data"
+          ],
+          "log": "G:\\dsh\\code_package\\results\\demo\\run_all\\logs\\07_figure_threeview.log",
+          "status": "ok",
+          "returncode": 0,
+          "duration_s": 14.467
+        }
+      ]
+    },
+    {
+      "step": "08",
+      "title": "Build population common pathway",
+      "status": "ok",
+      "reason": "",
+      "note": "",
+      "duration_s": 3.186,
+      "invocations": [
+        {
+          "label": "08_figure_commonpath",
+          "command": [
+            "C:\\Users\\87598\\.conda\\envs\\pcskt_vis\\python.exe",
+            "G:\\dsh\\code_package\\scripts\\08_figure_commonpath.py",
+            "--input",
+            "G:\\dsh\\code_package\\results\\demo\\skeletons",
+            "--summary",
+            "G:\\dsh\\code_package\\results\\demo\\skeletons\\extraction_summary.csv",
+            "--config",
+            "G:\\dsh\\code_package\\configs\\visualization.yaml",
+            "--output",
+            "G:\\dsh\\code_package\\results\\demo\\figures\\common_pathway",
+            "--data-dir",
+            "G:\\dsh\\code_package\\results\\demo\\data"
+          ],
+          "log": "G:\\dsh\\code_package\\results\\demo\\run_all\\logs\\08_figure_commonpath.log",
+          "status": "ok",
+          "returncode": 0,
+          "duration_s": 3.186
+        }
+      ]
+    },
+    {
+      "step": "09",
+      "title": "Render critical-bifurcation density",
+      "status": "ok",
+      "reason": "",
+      "note": "",
+      "duration_s": 1.271,
+      "invocations": [
+        {
+          "label": "09_figure_bifurcation",
+          "command": [
+            "C:\\Users\\87598\\.conda\\envs\\pcskt_vis\\python.exe",
+            "G:\\dsh\\code_package\\scripts\\09_figure_bifurcation.py",
+            "--input",
+            "G:\\dsh\\code_package\\results\\demo\\skeletons",
+            "--summary",
+            "G:\\dsh\\code_package\\results\\demo\\skeletons\\extraction_summary.csv",
+            "--config",
+            "G:\\dsh\\code_package\\configs\\visualization.yaml",
+            "--output",
+            "G:\\dsh\\code_package\\results\\demo\\figures\\bifurcation",
+            "--data-dir",
+            "G:\\dsh\\code_package\\results\\demo\\data"
+          ],
+          "log": "G:\\dsh\\code_package\\results\\demo\\run_all\\logs\\09_figure_bifurcation.log",
+          "status": "ok",
+          "returncode": 0,
+          "duration_s": 1.27
+        }
+      ]
+    },
+    {
+      "step": "10",
+      "title": "Run/evaluate morphology retrieval",
+      "status": "ok",
+      "reason": "",
+      "note": "synthetic archived retrieval tables (evaluation/figure smoke test; no BlastNeuron binary was executed)",
+      "duration_s": 0.987,
+      "invocations": [
+        {
+          "label": "10_figure_retrieval",
+          "command": [
+            "C:\\Users\\87598\\.conda\\envs\\pcskt_vis\\python.exe",
+            "G:\\dsh\\code_package\\scripts\\10_figure_retrieval.py",
+            "--mode",
+            "evaluate",
+            "--raw-results",
+            "G:\\dsh\\code_package\\results\\demo\\retrieval\\archived\\raw_top1_results.csv",
+            "--skeleton-results",
+            "G:\\dsh\\code_package\\results\\demo\\retrieval\\archived\\skeleton_top1_results.csv",
+            "--raw-timings",
+            "G:\\dsh\\code_package\\results\\demo\\retrieval\\archived\\raw_timings.csv",
+            "--skeleton-timings",
+            "G:\\dsh\\code_package\\results\\demo\\retrieval\\archived\\skeleton_timings.csv",
+            "--labels",
+            "G:\\dsh\\code_package\\results\\demo\\retrieval\\archived\\BIL_info_swc.csv",
+            "--output-dir",
+            "G:\\dsh\\code_package\\results\\demo\\retrieval\\evaluation",
+            "--figure",
+            "G:\\dsh\\code_package\\results\\demo\\figures\\retrieval\\fig_retrieval.png",
+            "--synthetic-fixture"
+          ],
+          "log": "G:\\dsh\\code_package\\results\\demo\\run_all\\logs\\10_figure_retrieval.log",
+          "status": "ok",
+          "returncode": 0,
+          "duration_s": 0.986
+        }
+      ]
+    }
+  ]
+}

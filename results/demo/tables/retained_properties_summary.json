@@ -1,0 +1,52 @@
+{
+  "mode": "extraction",
+  "config_path": "G:\\dsh\\code_package\\configs\\metrics.yaml",
+  "config": {
+    "skeleton_type": 6,
+    "axon_type": 2,
+    "default_method": "OUR2_method",
+    "std_ddof": 1,
+    "all_regions_label": "All regions",
+    "regions": [
+      "Isocortex",
+      "OLF",
+      "HPF",
+      "CTXsp",
+      "CNU",
+      "HY",
+      "HB",
+      "TH"
+    ],
+    "method_labels": {
+      "OUR2_method": "Our method",
+      "Gao2_method": "Gao's method",
+      "Liu_method": "Liu's method",
+      "Markram_method": "Petkantchin's method"
+    }
+  },
+  "method": "OUR2_method",
+  "method_label": "Our method",
+  "counts": {
+    "pairs": 4,
+    "ok": 4,
+    "failed": 0,
+    "excluded_no_region": 0,
+    "excluded_undefined_ratios": 0,
+    "used_in_regional_table": 4
+  },
+  "workers": 4,
+  "outputs": {
+    "per_axon": "G:\\dsh\\code_package\\results\\demo\\tables\\retained_ratios_per_axon.csv",
+    "by_region": "G:\\dsh\\code_package\\results\\demo\\tables\\retained_properties_by_region.csv",
+    "all_regions": "G:\\dsh\\code_package\\results\\demo\\tables\\retained_properties_all_regions.csv",
+    "table3": "G:\\dsh\\code_package\\results\\demo\\tables\\table3_retained_properties.csv",
+    "summary": "G:\\dsh\\code_package\\results\\demo\\tables\\retained_properties_summary.json",
+    "pairs_manifest": null
+  },
+  "table3_columns": [
+    "Region",
+    "R(Path length)",
+    "R(Bifurcations)",
+    "R(Volume)"
+  ]
+}

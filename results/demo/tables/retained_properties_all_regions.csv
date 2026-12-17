@@ -1,0 +1,2 @@
+method,region,n_records,n_path_length,mean_path_length,std_path_length,n_bifurcations,mean_bifurcations,std_bifurcations,n_volume,mean_volume,std_volume
+OUR2_method,All regions,4,4,0.30193197539659306,0.18518346716119602,4,0.008263467161493478,0.008165817090934507,4,0.7222758998973802,0.13930261860826573

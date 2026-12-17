@@ -1,0 +1,37 @@
+# Principal-skeleton extraction settings (manuscript Algorithm 1).
+# All modules and scripts read these values from a single place.
+
+# Density cutoff: tau = tau_factor * max(rho_tilde), where rho_tilde is the
+# baseline-subtracted Scott-bandwidth KDE of bifurcations along the path.
+tau_factor: 0.8
+
+# Relative-length criterion for attached-subtree paths:
+# keep P_i when L_i >= relative_length * max_j(L_j).
+relative_length: 0.5
+
+# Scale gate for attached subtrees:
+# consider candidates only when max_i(L_i) >= subtree_fraction * Length(P).
+subtree_fraction: 0.1
+
+# Reference-workflow safeguard for the density cutoff.  A candidate primary
+# path that retains at most this fraction of the initial longest path is
+# discarded and the full initial path is kept instead.  This prevents a dense
+# proximal bifurcation cluster from collapsing the primary path to a few nodes.
+primary_fallback_fraction: 0.5
+
+# Reference-workflow terminal guard: if the soma-most bifurcation on the path
+# qualifies, retain the full initial path instead of cutting near the soma.
+# Set false for the literal Algorithm 1 pseudocode behaviour.
+terminal_density_guard: true
+
+# The reference workflow attaches subtrees at internal nodes of the retained
+# primary path.  Descendants of its terminal node are the dense terminal arbor
+# that the KDE truncation intentionally stopped before, so they are excluded
+# by default.  Set true to include children of the terminal primary-path node.
+include_terminal_subtrees: false
+
+# SWC output settings: every selected node is written with this custom type.
+skeleton_type: 6
+
+# Number of digits after the decimal point for x, y, z, and radius in SWC.
+coordinate_precision: 6

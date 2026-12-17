@@ -1,0 +1,80 @@
+{
+  "input": "G:\\dsh\\code_package\\results\\demo\\skeletons",
+  "extraction_summary": "G:\\dsh\\code_package\\results\\demo\\skeletons\\extraction_summary.csv",
+  "config_path": "G:\\dsh\\code_package\\configs\\visualization.yaml",
+  "config": {
+    "skeleton_type": 6,
+    "axon_type": 2,
+    "dpi": 300,
+    "format": "png",
+    "transparent": true,
+    "background": "#ffffff",
+    "colors": {
+      "axon": "#427AB2",
+      "skeleton": "#E53528",
+      "soma": "#000000",
+      "method": "#21918c",
+      "low_density": "#bfbfbf"
+    },
+    "compare": {
+      "max_examples": 6,
+      "ncols": 3,
+      "view_elevation": 24.0,
+      "view_azimuth": -58.0,
+      "show_metrics": true
+    },
+    "three_view": {
+      "max_examples": 3,
+      "planes": [
+        "xy",
+        "xz",
+        "yz"
+      ],
+      "axon_alpha": 0.45,
+      "skeleton_alpha": 1.0,
+      "axon_linewidth": 1.2,
+      "skeleton_linewidth": 2.6,
+      "combined": true
+    },
+    "common_pathway": {
+      "voxel_size_um": 30.0,
+      "density_fraction": 0.15,
+      "max_points": 1000000,
+      "reflect_right_hemisphere": true,
+      "midline_z_um": 5700.0,
+      "reflection_total_z_um": 11400.0,
+      "pc_skeletor": {
+        "down_sample": 0.008,
+        "allow_fallback": true,
+        "fallback_k_neighbors": 8
+      }
+    },
+    "bifurcation": {
+      "top_fraction": 0.1,
+      "max_points": 10000,
+      "reflect_right_hemisphere": true,
+      "midline_z_um": 5700.0,
+      "reflection_total_z_um": 11400.0,
+      "zoom_padding_fraction": 0.15,
+      "kde_chunk_size": 512,
+      "random_seed": 0,
+      "bandwidth": null
+    }
+  },
+  "counts": {
+    "selected": 4,
+    "success": 4,
+    "failed": 0
+  },
+  "outputs": {
+    "gallery": "G:\\dsh\\code_package\\results\\demo\\figures\\compare\\compare_gallery.png",
+    "metrics": "G:\\dsh\\code_package\\results\\demo\\figures\\compare\\compare_metrics.csv",
+    "individual": [
+      "G:\\dsh\\code_package\\results\\demo\\figures\\compare\\1119749364_17109_2401-X9695-Y9693_reg_principal_compare.png",
+      "G:\\dsh\\code_package\\results\\demo\\figures\\compare\\1119749461_17302_2749-X14380-Y42169_reg_principal_compare.png",
+      "G:\\dsh\\code_package\\results\\demo\\figures\\compare\\17897_048_principal_compare.png",
+      "G:\\dsh\\code_package\\results\\demo\\figures\\compare\\210248_019_principal_compare.png"
+    ]
+  },
+  "warnings": []
+}

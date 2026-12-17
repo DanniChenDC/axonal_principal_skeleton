@@ -1,0 +1,132 @@
+# Morphology retrieval settings for step 6 (Fig. retrieval).
+#
+# The Python layer only schedules the original BlastNeuron executables and
+# evaluates their artifacts.  Relative paths are resolved against the
+# repository root; place the repaired BlastNeuron binaries in external/ and
+# point the executables below at them (or use absolute paths).
+#
+# PLATFORM NOTE: the real BlastNeuron programs are Linux ELF executables.  Run
+# scripts/10_figure_retrieval.py --mode all|run inside the U18 Linux virtual
+# machine (or another prepared Linux environment), not on the Windows host.
+# On Windows, only --mode evaluate (archived results -> tables/figure) applies.
+
+blastneuron:
+  # binaries/features     <- neuron_retrieve/batch_compute
+  # binaries/retrieve     <- neuron_retrieve/neuron_retrieve
+  # binaries/prune        <- prune_short_branch/prune_short_branch
+  # binaries/pointcloud   <- pointcloud_match/main_pointcloud_match
+  # binaries/tree         <- tree_matching/tree_matching
+  executables:
+    features: external/blastneuron/bin/batch_compute
+    retrieve: external/blastneuron/bin/neuron_retrieve
+    prune: external/blastneuron/bin/prune_short_branch
+    pointcloud: external/blastneuron/bin/main_pointcloud_match
+    tree: external/blastneuron/bin/tree_matching
+
+  # -m 1,2,4: 21 morphology features, 14 GMI features, and whitening
+  # normalization.  The self is ranked as part of the complete database and
+  # excluded only after the ranking, so -n 2 is sufficient for a strict
+  # non-self Top-1 candidate.
+  retrieval_methods: "1,2,4"
+  candidates: 2
+
+  timeouts_s:
+    feature: 300
+    retrieval: 300
+    prune: 300
+    pointcloud: 1800
+    tree: 300
+
+  environment:
+    OMP_NUM_THREADS: "1"
+    OPENBLAS_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+
+  # Query pipelines are independent; feature computation remains sequential.
+  # The effective worker count is also capped by cpu_fraction of the machine.
+  parallel:
+    enabled: true
+    max_workers: 12
+    cpu_fraction: 0.75
+    # Matching memory admission.  The estimated dense-matrix payload of a
+    # point-cloud match (derived from the reference pointcloud source) is
+    # reserved from this shared budget; large pairs run alone.  The budget is
+    # additionally capped by available system memory minus the reserve.
+    memory_budget_gib: 9.0
+    memory_reserve_gib: 4.0
+    min_memory_mib: 512
+
+database:
+  # Preferred source of pairing: results/skeletons/extraction_summary.csv
+  # written by scripts/02_extract_skeletons.py.  When it is absent, files are
+  # paired by normalized stem and dataset directory using the prefix/suffix
+  # fields below.
+  raw_root: data/raw
+  skeleton_root: results/skeletons
+  extraction_summary: results/skeletons/extraction_summary.csv
+  preparation_manifest: data/processed/swc_manifest.csv
+  labels: data/metadata/BIL_info_swc.csv
+  label_filename_column: swc__fname
+  label_column: Subclass_or_type
+
+  raw_prefix: ""
+  raw_suffix: ""
+  skeleton_prefix: ""
+  skeleton_suffix: _principal
+
+  # Optional low-sampled SWC used only for the matching stages.  The file
+  # <dir>/sampled_swc_<original name> is used when it exists; otherwise the
+  # retrieval representation itself is used for pruning/matching.
+  sampled_prefix: sampled_swc_
+
+  work_dir: results/retrieval
+  hash_files: true
+  labeled_only: false
+  query_limit: null
+
+evaluation:
+  classes: [CP_GPe, CP_SNr, CTX_ET, CTX_IT, TH_core]
+  labels: data/metadata/BIL_info_swc.csv
+  label_filename_column: swc__fname
+  label_column: Subclass_or_type
+  success_only: true
+  require_all_step_statuses: true
+
+  raw:
+    results: results/retrieval/raw/top1_results.csv
+    timings: results/retrieval/raw/timings.csv
+    strip_prefix: ""
+    strip_suffix: ""
+    class_overrides: {}
+
+  skeleton:
+    results: results/retrieval/skeleton/top1_results.csv
+    timings: results/retrieval/skeleton/timings.csv
+    strip_prefix: ""
+    strip_suffix: _principal
+    class_overrides: {}
+
+figure:
+  output: results/figures/retrieval/fig_retrieval.png
+  dpi: 300
+  transparent: true
+  width: 14.0
+  height: 4.2
+  raw_label: Complete axons
+  skeleton_label: Principal skeletons
+  raw_color: "#7DAEE0"
+  skeleton_color: "#EF767A"
+  time_ylabel: Time (seconds, log scale)
+  accuracy_ylabel: Accuracy
+  time_ylim: [1.0, 10000.0]
+  accuracy_ylim: [0.0, 1.2]
+  overall_label: Overall
+
+# Manuscript values used by --check-acceptance.
+acceptance:
+  raw_mean_s: 357.12
+  skeleton_mean_s: 11.77
+  raw_accuracy: 0.69
+  skeleton_accuracy: 0.78
+  tolerance_s: 0.01
+  tolerance_accuracy: 0.005

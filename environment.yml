@@ -1,0 +1,15 @@
+name: axonal-principal-skeleton
+channels:
+  - conda-forge
+dependencies:
+  # Python version used by the pcskt_vis conda environment.
+  - python=3.10.20
+  - pip>=24.0
+  # Runtime dependencies are pinned in requirements.txt and installed with pip.
+  # The pinned set includes the verified PC-Skeletor LBC backend:
+  # Open3D 0.19.0 + PC-Skeletor 1.0.0 + robust-laplacian 1.0.0 + mistree 1.2.0
+  # on NumPy 1.26.4.  On Windows, pip may need a Fortran compiler to build
+  # mistree from source; install gfortran first if the build fails.
+  - pip:
+      - -r requirements.txt
+      - -e .

@@ -1,0 +1,18 @@
+# Gao-style rule-based baseline (reference Gao2_method_parallel.py).
+#
+# The reference selects the primary axon from manual cell-type region rules.
+# This reproduction replaces that manual direction with the farthest
+# soma-to-leaf path (tree-path distance), consistent with Algorithm 1.
+method: Gao2_method
+axon_type: 2
+skeleton_type: 6
+soma_type: 5
+primary_path_mode: farthest
+
+# Collateral rules from the reference implementation:
+# angle BAC > angle_threshold_deg, or the ratio of the two "inner" angles
+# fall below inner_angle_ratio, stops collateral extension.
+angle_threshold_deg: 45.0
+inner_angle_ratio: 1.7
+
+coordinate_precision: 6

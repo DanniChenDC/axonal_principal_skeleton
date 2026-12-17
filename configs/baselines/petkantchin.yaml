@@ -1,0 +1,33 @@
+# Petkantchin/Markram leaf-clustering baseline
+# (reference acced_Markram_method_parallel.py, radius_parameter=[300, 1000]).
+method: Markram_method
+axon_type: 2
+skeleton_type: 6
+soma_type: 5
+
+# A tip pair is considered when its Euclidean distance is at most
+# sphere_radius and its root-path distance is at most max_path_distance.
+sphere_radius: 300.0
+max_path_distance: 1000.0
+
+# Reference accelerated variant: with more than 30 tips, only every eighth
+# tip (list positions 0, 8, 16, ...) is used for pairing.
+leaf_subsample_threshold: 30
+leaf_subsample_stride: 8
+
+# "reference" reproduces the reference path-distance loop, which sums the
+# first m-1 whole-tree edge lengths (m = nodes below the LCA) by using its
+# loop counter as an edge-list index.  Use "true" for exact tree distance.
+path_distance_mode: reference
+
+# Keep the reference behavior of marking the shared path of every cluster,
+# including singleton clusters (singletons retain their full soma-to-tip path).
+include_singleton_clusters: true
+
+# The full-pipeline reference variant (acced_Markram_method_parallel.py) loads
+# its input without sort_nodes=True.  The complete variant
+# (Markram_method_parallel.py) uses sort_nodes=True; sort_nodes and
+# leaf_subsample_threshold can be changed together to reproduce it.
+sort_nodes: false
+
+coordinate_precision: 6

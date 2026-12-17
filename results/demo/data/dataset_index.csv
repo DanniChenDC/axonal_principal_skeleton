@@ -1,0 +1,2 @@
+dataset_id,label,citation,year,brain_region,paper_url,data_url,local_directory,file_glob,reported_swc_count,access_note,notes
+demo,Example neurons,Peng et al. 2021; Gao et al. 2022; Qiu et al. 2024,2024,Whole brain; prefrontal cortex; hippocampal formation,,,raw/demo,*.swc,4,Example data supplied with the package,"Four real SWCs: two from Peng et al. 2021, one from Gao et al. 2022 and one from Qiu et al. 2024. Region map: region_map.csv (CLA->CTXsp, CP->CNU, FRP5->Isocortex, CA1so->HPF)."

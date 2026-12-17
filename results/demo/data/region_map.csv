@@ -1,0 +1,5 @@
+swc_file,soma_region_id,soma_region_acronym,soma_region_name,soma_major_region
+raw/demo/1119749364_17109_2401-X9695-Y9693_reg.swc,583,CLA,CLA,CTXsp
+raw/demo/1119749461_17302_2749-X14380-Y42169_reg.swc,672,CP,CP,CNU
+raw/demo/17897_048.swc,526157192,FRP5,FRP5,Isocortex
+raw/demo/210248_019.swc,399,CA1so,CA1so,HPF

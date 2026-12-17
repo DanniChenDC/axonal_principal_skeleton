@@ -1,0 +1,5 @@
+dataset_id,swc_file,file_size_bytes,status,failure_stage,failure_reason,n_nodes,n_leaves,n_bifurcations,total_length_um,root_id,soma_x,soma_y,soma_z,soma_region_id,soma_region_acronym,soma_region_name,soma_major_region
+demo,raw/demo/1119749364_17109_2401-X9695-Y9693_reg.swc,1722234,valid,,,37391,159,155,90169.40618577192,1,3773.0,4615.9,2773.575,583,CLA,CLA,CTXsp
+demo,raw/demo/1119749461_17302_2749-X14380-Y42169_reg.swc,262721,valid,,,6240,66,61,11501.569462660871,1,5002.8,4479.3,2424.15,672,CP,CP,CNU
+demo,raw/demo/17897_048.swc,7507639,valid,,,152570,611,608,378640.05826832674,1,2323.84816,2964.09004,4110.86624,526157192,FRP5,FRP5,Isocortex
+demo,raw/demo/210248_019.swc,1217298,valid,,,25290,238,225,62577.76753809221,1,8579.99,1963.67,8292.92,399,CA1so,CA1so,HPF

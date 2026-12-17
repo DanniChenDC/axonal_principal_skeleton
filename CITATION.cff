@@ -1,0 +1,50 @@
+# Citation File Format for the axonal_principal_skeleton project.
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite the associated paper listed under
+  preferred-citation and this software release.
+type: software
+title: "Axonal Principal Skeleton"
+abstract: >-
+  A research codebase for extracting axonal principal skeletons, evaluating
+  skeleton quality, visualizing axonal morphology, and retrieving similar
+  neurons.
+authors:
+  - family-names: Chen
+    given-names: Danni
+    orcid: "https://orcid.org/0009-0007-6870-9111"
+    affiliation: "Guangdong Institute of Intelligence Science and Technology, Hengqin, China"
+  - family-names: Liu
+    given-names: Diwen
+    affiliation: "Guangdong Institute of Intelligence Science and Technology, Hengqin, China"
+  - family-names: Wang
+    given-names: Yimin
+    orcid: "https://orcid.org/0000-0003-2515-6602"
+    affiliation: "Guangdong Institute of Intelligence Science and Technology, Hengqin, China"
+version: "1.0.0"
+date-released: 2026-12-16
+license: MIT
+repository-code: "https://github.com/DanniChenDC/axonal_principal_skeleton"
+url: "https://github.com/DanniChenDC/axonal_principal_skeleton"
+keywords:
+  - axon morphology
+  - neuron skeleton
+  - skeletonization
+  - neuron retrieval
+  - computational neuroscience
+  - bioimage analysis
+preferred-citation:
+  type: article
+  title: "Automated principal skeleton extraction from projection axon"
+  authors:
+    - family-names: Chen
+      given-names: Danni
+      orcid: "https://orcid.org/0009-0007-6870-9111"
+    - family-names: Liu
+      given-names: Diwen
+    - family-names: Wang
+      given-names: Yimin
+      orcid: "https://orcid.org/0000-0003-2515-6602"
+  year: 2026
+  journal: "Bioinformatics"
+  # DOI and volume/page details will be added after publication.

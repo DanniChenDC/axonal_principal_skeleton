@@ -1,0 +1,30 @@
+{
+  "data_dir": "G:\\dsh\\code_package\\results\\demo\\data",
+  "dataset_index": "G:\\dsh\\code_package\\results\\demo\\data\\dataset_index.csv",
+  "output_dir": "G:\\dsh\\code_package\\results\\demo\\data\\processed",
+  "atlas_used": true,
+  "annotation": "G:\\dsh\\code_package\\data\\atlas\\ccf\\annotation_10.nrrd",
+  "structures": "G:\\dsh\\code_package\\data\\atlas\\ccf\\structures.csv",
+  "region_map": "G:\\dsh\\code_package\\results\\demo\\data\\region_map.csv",
+  "region_overrides_applied": 4,
+  "counts": {
+    "total": 4,
+    "valid": 4,
+    "special_structure": 0,
+    "invalid": 0
+  },
+  "datasets": {
+    "demo": {
+      "local_directory": "raw/demo",
+      "file_glob": "*.swc",
+      "reported_swc_count": "4",
+      "directory_found": true,
+      "n_files": 4,
+      "valid": 4,
+      "special_structure": 0,
+      "invalid": 0
+    }
+  },
+  "missing_directories": [],
+  "limit_applied": null
+}

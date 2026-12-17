@@ -1,0 +1,9 @@
+method,region,n_records,n_path_length,mean_path_length,std_path_length,n_bifurcations,mean_bifurcations,std_bifurcations,n_volume,mean_volume,std_volume
+OUR2_method,Isocortex,1,1,0.06836865648344086,,1,0.004934210526315789,,1,0.5246019832389228,
+OUR2_method,OLF,0,0,,,0,,,0,,
+OUR2_method,HPF,1,1,0.2820756884666496,,1,0.008888888888888889,,1,0.8487889638365803,
+OUR2_method,CTXsp,1,1,0.3396982424531911,,1,0.019230769230769232,,1,0.7404897995588597,
+OUR2_method,CNU,1,1,0.5175853141830907,,1,0.0,,1,0.7752228529551577,
+OUR2_method,HY,0,0,,,0,,,0,,
+OUR2_method,HB,0,0,,,0,,,0,,
+OUR2_method,TH,0,0,,,0,,,0,,

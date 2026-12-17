@@ -1,0 +1,83 @@
+# Visualization settings for step 5 (scripts 06-09, manuscript Figs. compare,
+# three-view, common-pathway, and critical-bifurcation).
+#
+# All modules reject unknown keys and invalid ranges, so this file is the
+# single source of truth for every visualization run.
+
+# SWC type codes used by the reference marked-SWC layout.
+skeleton_type: 6
+axon_type: 2
+
+# Canvas defaults.  Set transparent: false for a white, publication-safe
+# background; individual scripts also accept an output override.
+dpi: 300
+format: png
+transparent: true
+background: "#ffffff"
+
+# Colors follow the reference figure code (axon blue, skeleton red, soma black,
+# fallback/skeletonization teal).
+colors:
+  axon: "#427AB2"
+  skeleton: "#E53528"
+  soma: "#000000"
+  method: "#21918c"
+  low_density: "#bfbfbf"
+
+# Script 06: gallery comparing the complete axon with the principal skeleton.
+# max_examples is the default when --limit is not supplied.
+compare:
+  max_examples: 6
+  ncols: 3
+  view_elevation: 24.0
+  view_azimuth: -58.0
+  show_metrics: true
+
+# Script 07: XY, XZ, and YZ planar projections.
+three_view:
+  max_examples: 3
+  planes: [xy, xz, yz]
+  axon_alpha: 0.45
+  skeleton_alpha: 1.0
+  axon_linewidth: 1.2
+  skeleton_linewidth: 2.6
+  combined: true
+
+# Script 08: population common pathway.
+common_pathway:
+  # 30 um cubes, as in the reference population analysis.
+  voxel_size_um: 30.0
+  # Density cutoff = density_fraction * maximum XZ-pixel count.  The reference
+  # workflow uses 0.10-0.20 (0.15 is the default); 0.15 keeps the high-density
+  # band at the top of the population's projection.
+  density_fraction: 0.15
+  # Deterministic cap on skeleton nodes pooled across all neurons.
+  max_points: 1000000
+  # Pool both hemispheres by reflecting right-soma neurons across the midline
+  # (z -> reflection_total_z_um - z), matching the reference workflow.
+  reflect_right_hemisphere: true
+  midline_z_um: 5700.0
+  reflection_total_z_um: 11400.0
+  # PC-Skeletor Laplacian-based contraction.  If pc-skeletor/open3d is not
+  # installed, the figure script falls back to a deterministic MST path when
+  # allow_fallback is true and records the fallback in its JSON summary.
+  pc_skeletor:
+    down_sample: 0.008
+    allow_fallback: true
+    fallback_k_neighbors: 8
+
+# Script 09: population bifurcation density.
+bifurcation:
+  # Show the highest-density 10% of bifurcation nodes in the close-up.
+  top_fraction: 0.10
+  # Fit/evaluate the 3-D Gaussian KDE on a deterministic subsample at most this
+  # large; increase for small regional populations or lower for speed.
+  max_points: 10000
+  reflect_right_hemisphere: true
+  midline_z_um: 5700.0
+  reflection_total_z_um: 11400.0
+  zoom_padding_fraction: 0.15
+  kde_chunk_size: 512
+  random_seed: 0
+  # null -> Scott's rule, matching scipy.stats.gaussian_kde.
+  bandwidth: null

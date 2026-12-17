@@ -1,0 +1,170 @@
+# ---------------------------------------------------------------------------
+# Project data and generated outputs
+# ---------------------------------------------------------------------------
+# Track only the small, hand-maintained data documentation and dataset index.
+# Raw data and derived data stay local, except for the curated example set
+# under results/demo (see the explicit whitelist at the end of this file).
+data/*
+!data/README.md
+!data/dataset_index.csv
+
+results/
+outputs/
+runs/
+logs/
+artifacts/
+*.log
+
+# Large imaging, morphology, array, and tabular result files
+*.swc
+*.tif
+*.tiff
+*.lsm
+*.czi
+*.nd2
+*.nii
+*.nii.gz
+*.nrrd
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.mat
+*.pkl
+*.pickle
+*.joblib
+*.parquet
+*.feather
+*.arrow
+*.zarr/
+*.vtk
+*.vtp
+*.stl
+*.obj
+*.ply
+*.glb
+*.gltf
+
+# Model checkpoints and serialized models
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.pb
+*.safetensors
+*.mlmodel
+*.model
+
+# Archives and installers
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.exe
+*.msi
+
+# ---------------------------------------------------------------------------
+# Python caches and build artifacts
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.cache/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+nosetests.xml
+
+build/
+dist/
+.eggs/
+*.egg-info/
+*.whl
+
+# ---------------------------------------------------------------------------
+# Local environments and secrets
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+env/
+.conda/
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+
+# ---------------------------------------------------------------------------
+# Editors, operating systems, and temporary files
+# ---------------------------------------------------------------------------
+.idea/
+.vscode/
+*.code-workspace
+.history/
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.orig
+*.rej
+*~
+
+# ---------------------------------------------------------------------------
+# Curated example set (explicit exceptions to the result and SWC ignores)
+# ---------------------------------------------------------------------------
+!results/
+results/*
+!results/demo/
+results/demo/*
+!results/demo/README.md
+
+!results/demo/data/
+results/demo/data/*
+!results/demo/data/dataset_index.csv
+!results/demo/data/region_map.csv
+!results/demo/data/processed/
+!results/demo/data/raw/
+results/demo/data/raw/*
+!results/demo/data/raw/demo/
+results/demo/data/raw/demo/*
+!results/demo/data/raw/demo/*.swc
+
+!results/demo/skeletons/
+results/demo/skeletons/*
+!results/demo/skeletons/demo/
+results/demo/skeletons/demo/*
+!results/demo/skeletons/demo/*_principal.swc
+!results/demo/skeletons/extraction_summary.csv
+!results/demo/skeletons/extraction_summary.json
+
+!results/demo/baselines/
+results/demo/baselines/*
+!results/demo/baselines/baseline_summary.csv
+!results/demo/baselines/baseline_summary.json
+!results/demo/baselines/baseline_pairs.csv
+
+!results/demo/tables/
+!results/demo/figures/
+results/demo/figures/*
+!results/demo/figures/compare/
+results/demo/figures/compare/*
+!results/demo/figures/compare/compare_gallery.png
+!results/demo/figures/compare/compare_metrics.csv
+!results/demo/figures/compare/compare_run.json
+
+!results/demo/run_all/
+results/demo/run_all/*
+!results/demo/run_all/run_all_manifest.json

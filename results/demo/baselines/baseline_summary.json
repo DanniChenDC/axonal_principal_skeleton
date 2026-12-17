@@ -1,0 +1,73 @@
+{
+  "mode": "manifest",
+  "config_dir": "G:\\dsh\\code_package\\configs\\baselines",
+  "output_dir": "G:\\dsh\\code_package\\results\\demo\\baselines",
+  "methods": [
+    {
+      "alias": "gao",
+      "method": "Gao2_method",
+      "config_path": "G:\\dsh\\code_package\\configs\\baselines\\gao.yaml",
+      "config": {
+        "method": "Gao2_method",
+        "axon_type": 2,
+        "skeleton_type": 6,
+        "soma_type": 5,
+        "primary_path_mode": "farthest",
+        "angle_threshold_deg": 45.0,
+        "inner_angle_ratio": 1.7,
+        "coordinate_precision": 6
+      }
+    },
+    {
+      "alias": "liu",
+      "method": "Liu_method",
+      "config_path": "G:\\dsh\\code_package\\configs\\baselines\\liu.yaml",
+      "config": {
+        "method": "Liu_method",
+        "axon_type": 2,
+        "skeleton_type": 6,
+        "soma_type": 5,
+        "min_clusters": 2,
+        "max_clusters": 10,
+        "parent_affinity_scale_um": 100.0,
+        "affinity_threshold": 0.0001,
+        "random_state": 0,
+        "drop_last_simplified_node": true,
+        "spectral_embedding_mode": "reference",
+        "kmeans_n_init": 10,
+        "sort_nodes": true,
+        "coordinate_precision": 6
+      }
+    },
+    {
+      "alias": "petkantchin",
+      "method": "Markram_method",
+      "config_path": "G:\\dsh\\code_package\\configs\\baselines\\petkantchin.yaml",
+      "config": {
+        "method": "Markram_method",
+        "axon_type": 2,
+        "skeleton_type": 6,
+        "soma_type": 5,
+        "sphere_radius": 300.0,
+        "max_path_distance": 1000.0,
+        "leaf_subsample_threshold": 30,
+        "leaf_subsample_stride": 8,
+        "path_distance_mode": "reference",
+        "include_singleton_clusters": true,
+        "sort_nodes": false,
+        "coordinate_precision": 6
+      }
+    }
+  ],
+  "counts": {
+    "discovered": 12,
+    "total": 12,
+    "ok": 12,
+    "skipped": 0,
+    "failed": 0
+  },
+  "workers": 4,
+  "summary_csv": "G:\\dsh\\code_package\\results\\demo\\baselines\\baseline_summary.csv",
+  "summary_json": "G:\\dsh\\code_package\\results\\demo\\baselines\\baseline_summary.json",
+  "pairs_csv": "G:\\dsh\\code_package\\results\\demo\\baselines\\baseline_pairs.csv"
+}

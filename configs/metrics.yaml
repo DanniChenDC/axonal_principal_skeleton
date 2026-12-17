@@ -1,0 +1,43 @@
+# Evaluation settings for PSValidity and retained-property ratios
+# (manuscript Tables 2 and 3).
+#
+# The metric formulas are fixed:
+#   PSSimplicity = Length(PS) / Volume(PS)
+#   PSValidity   = PSSimplicity * Hausdorff(PS, complete axon)
+#   R(q)         = q(PS) / q(complete axon), q in {path length, bifurcations, volume}
+# Volume is axis-aligned bounding-box volume.
+
+# Marked principal-skeleton nodes in reference-format SWCs have type 6.
+skeleton_type: 6
+
+# Whole-neuron source SWCs use type 2 for the axon; isolated when standalone
+# skeleton files are paired with their source SWC.
+axon_type: 2
+
+# Method key used for rows produced by the project's own extraction pipeline
+# and for the default Table 3 method.
+default_method: OUR2_method
+
+# Standard deviation convention for the tabulated mean +/- SD values.
+# 1 = sample standard deviation, 0 = population standard deviation.
+std_ddof: 1
+
+# Major-region grouping used by Tables 2 and 3, in table order.
+regions:
+  - Isocortex
+  - OLF
+  - HPF
+  - CTXsp
+  - CNU
+  - HY
+  - HB
+  - TH
+all_regions_label: All regions
+
+# Display labels for the method comparison in Table 2.  Unknown method keys
+# retain their original name.
+method_labels:
+  OUR2_method: Our method
+  Gao2_method: Gao's method
+  Liu_method: Liu's method
+  Markram_method: Petkantchin's method

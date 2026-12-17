@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests and demo pipeline (Python 3.10)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            pyproject.toml
+
+      - name: Install system build and rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gfortran libgl1 libglib2.0-0
+
+      - name: Install pinned Python environment
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install -e ".[test]"
+          python -m pip check
+
+      - name: Compile-check package and scripts
+        run: python -m compileall -q src scripts
+
+      - name: Run unit and integration tests
+        run: python -m pytest -q
+
+      - name: Run the synthetic end-to-end pipeline
+        run: |
+          # Exercise the synthetic fallback even though the repository ships
+          # a curated example set under results/demo.
+          rm -rf results/demo/data/raw/demo
+          python scripts/run_all.py --demo --quiet
+
+      - name: Verify demo outputs
+        run: |
+          test -f results/demo/run_all/run_all_manifest.json
+          test -f results/demo/tables/table2_ps_validity.csv
+          test -f results/demo/tables/table3_retained_properties.csv
+          test -f results/demo/figures/retrieval/fig_retrieval.png
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          manifest = json.loads(
+              Path("results/demo/run_all/run_all_manifest.json").read_text(encoding="utf-8")
+          )
+          statuses = {step["step"]: step["status"] for step in manifest["steps"]}
+          assert statuses == {f"{number:02d}": "ok" for number in range(1, 11)}, statuses
+          print("All 10 demo steps completed successfully.")
+          PY
+
+      - name: Upload demo run manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-run-manifest
+          path: |
+            results/demo/run_all/run_all_manifest.json
+            results/demo/run_all/logs/
+          if-no-files-found: ignore

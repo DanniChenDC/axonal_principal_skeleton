@@ -1,0 +1,1 @@
+dataset_id,swc_file,file_size_bytes,status,failure_stage,failure_reason,n_nodes,n_leaves,n_bifurcations,total_length_um,root_id,soma_x,soma_y,soma_z,soma_region_id,soma_region_acronym,soma_region_name,soma_major_region
